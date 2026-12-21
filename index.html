@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#171915">
+  <title>ASHLAND — The Long Walk</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="sigil">A</span><div><b>ASHLAND</b><small>THE LONG WALK · BUILD 0.3</small></div></div>
+    <div class="world-status"><span class="dot"></span><span id="clock">DAY 1 · 08:00</span><span class="separator">|</span><span id="weather">DRY WIND</span></div>
+    <button id="menuBtn" class="icon-btn" aria-label="Меню">☰</button>
+  </header>
+
+  <section class="hud-left">
+    <div class="survivor-card">
+      <div class="portrait">W</div>
+      <div class="survivor-info"><b>WANDERER</b><small>Одинокий выживший</small><div class="health-track"><i id="healthBar"></i></div></div>
+    </div>
+    <div class="vitals">
+      <div><span>♥</span><label>ЗДОРОВЬЕ</label><b id="healthText">100 / 100</b></div>
+      <div><span>◈</span><label>ГОЛОД</label><b id="hungerText">92%</b></div>
+      <div><span>ϟ</span><label>УСТАЛОСТЬ</label><b id="staminaText">100%</b></div>
+    </div>
+  </section>
+
+  <section class="hud-right">
+    <div class="location-label"><small>ТЕКУЩАЯ ОБЛАСТЬ</small><b>ПЕПЕЛЬНАЯ РАВНИНА</b><span>ЮЖНЫЕ ПУСТОШИ</span></div>
+    <div class="compass"><span>N</span><div class="compass-line"></div><span>◈</span></div>
+  </section>
+
+  <div class="objective"><small>ТЕКУЩАЯ ЦЕЛЬ</small><b>Найти безопасное место</b><span>Выживание начинается с малого.</span></div>
+
+  <div class="action-hint" id="hint">WASD — движение · ЛКМ — перемещение · Колесо — масштаб</div>
+
+  <nav class="bottom-dock">
+    <button class="dock-btn active" data-panel="character"><span>♙</span><small>Персонаж</small></button>
+    <button class="dock-btn" data-panel="inventory"><span>▤</span><small>Инвентарь</small></button>
+    <button class="dock-btn" data-panel="map"><span>⌖</span><small>Карта</small></button>
+    <button class="dock-btn" data-panel="squad"><span>♟</span><small>Отряд</small></button>
+    <button class="dock-btn" data-panel="journal"><span>☷</span><small>Журнал</small></button>
+  </nav>
+
+  <aside id="sidePanel" class="side-panel">
+    <div class="panel-head"><div><small id="panelKicker">SURVIVOR</small><h2 id="panelTitle">Персонаж</h2></div><button id="closePanel">×</button></div>
+    <div id="panelContent"></div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+  <div id="menu" class="modal hidden">
+    <div class="modal-card"><div class="brand large"><span class="sigil">A</span><div><b>ASHLAND</b><small>THE LONG WALK</small></div></div>
+      <p>Пустошь не прощает беспечности.</p>
+      <button id="saveBtn" class="primary">СОХРАНИТЬ ИГРУ</button>
+      <button id="loadBtn">ЗАГРУЗИТЬ СОХРАНЕНИЕ</button>
+      <button id="resumeBtn">ВЕРНУТЬСЯ В МИР</button>
+      <small class="fine">Сохранение хранится в браузере на этом устройстве.</small>
+    </div>
+  </div>
+  <div id="mobileControls" class="mobile-controls">
+    <div id="stick" class="stick"><div id="stickNub"></div></div>
+    <div class="mobile-actions"><button id="interactBtn">◎</button><button id="runBtn">»</button></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
